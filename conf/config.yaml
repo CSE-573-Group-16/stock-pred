@@ -1,0 +1,22 @@
+data:
+  charts_dir: ./CHARTS
+  news_dir: ./NEWS
+
+pipeline:
+  initial_horizon: "15m"
+  news_lookback: "4h"
+  news_decay_half_life: "1h"
+  drop_unlabeled: true
+
+modeling:
+  classifiers: ["logreg", "linear_svm", "xgboost"]
+  calibration: true
+
+backtest:
+  transaction_cost_bps: 0
+  optimize_metric: "sharpe"  # fallback: "f1"
+
+ui:
+  default_ticker: "AAPL"
+  default_horizon: "15m"
+
