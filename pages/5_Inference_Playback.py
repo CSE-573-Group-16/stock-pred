@@ -18,11 +18,11 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("▶️ Inference Playback")
+st.title(" Inference Playback")
 
 # Sidebar with settings
 with st.sidebar:
-    st.title("📈 Stock Prediction Pipeline")
+    st.title("Stock Prediction Pipeline")
     st.markdown("---")
     
     st.subheader("Settings")
@@ -41,18 +41,18 @@ horizon = st.session_state.get("horizon", "15m")
 
 # Check prerequisites
 if f"test_{ticker}_{horizon}" not in st.session_state:
-    st.warning("⚠️ Please train models first in the Train & Compare page.")
+    st.warning(" Please train models first in the Train & Compare page.")
     st.stop()
 
 test_df = st.session_state[f"test_{ticker}_{horizon}"]
 test_proba = st.session_state.get(f"test_proba_{ticker}_{horizon}")
 
 if test_proba is None:
-    st.warning("⚠️ Please train models first to get predictions.")
+    st.warning(" Please train models first to get predictions.")
     st.stop()
 
 # Settings
-st.subheader("⚙️ Playback Settings")
+st.subheader(" Playback Settings")
 col1, col2 = st.columns(2)
 with col1:
     start_date = st.date_input("Start Date", value=test_df["datetime_gmt"].min().date())
@@ -81,7 +81,7 @@ news_cols = [col for col in test_df_filtered.columns if col.startswith("news_")]
 has_news = len(news_cols) > 0
 
 # Main visualization
-st.subheader("📊 Price Chart with Predictions")
+st.subheader(" Price Chart with Predictions")
 
 # Create figure
 fig = go.Figure()
@@ -136,7 +136,7 @@ fig.update_layout(
 st.plotly_chart(fig, use_container_width=True)
 
 # Interactive playback
-st.subheader("🎮 Interactive Playback")
+st.subheader(" Interactive Playback")
 
 # Select bar to view
 bar_idx = st.slider("Select Bar", 0, len(test_df_filtered) - 1, 0)
@@ -173,7 +173,7 @@ if bar_idx < len(test_df_filtered):
             st.write("No news features available")
 
 # Summary statistics
-st.subheader("📊 Summary Statistics")
+st.subheader("Summary Statistics")
 col1, col2, col3, col4 = st.columns(4)
 
 total_bars = len(test_df_filtered)

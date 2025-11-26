@@ -1,4 +1,4 @@
-"""Text sentiment and lexicon features using VADER and finance wordlists."""
+# Text sentiment and lexicon features using VADER and finance wordlists.
 
 import pandas as pd
 import numpy as np

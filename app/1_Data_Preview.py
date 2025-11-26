@@ -19,7 +19,7 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("📊 Data Preview")
+st.title("Data Preview")
 
 # Load data
 @st.cache_data
@@ -54,7 +54,7 @@ df_charts_filtered = df_charts[df_charts["ticker"] == ticker].copy()
 df_news_filtered = df_news[df_news["ticker"] == ticker].copy()
 
 # Overview
-st.subheader("📈 Charts Data Overview")
+st.subheader("Charts Data Overview")
 col1, col2, col3, col4 = st.columns(4)
 col1.metric("Total Bars", len(df_charts_filtered))
 col2.metric("Date Range", 
@@ -64,17 +64,17 @@ col3.metric("Tickers", df_charts["ticker"].nunique())
 col4.metric("Horizons", df_charts["horizon"].nunique())
 
 # Schema
-st.subheader("📋 Charts Schema")
+st.subheader("Charts Schema")
 st.dataframe(df_charts_filtered.head(10), use_container_width=True)
 
-st.subheader("📋 Charts Info")
+st.subheader("Charts Info")
 st.write(f"**Columns**: {list(df_charts_filtered.columns)}")
 st.write(f"**Missing values**:")
 missing = df_charts_filtered.isnull().sum()
 st.dataframe(missing[missing > 0] if missing.sum() > 0 else pd.DataFrame({"Column": [], "Missing": []}))
 
 # Price chart
-st.subheader("💰 Price Chart (Close)")
+st.subheader("Price Chart (Close)")
 if len(df_charts_filtered) > 0:
     # Filter by horizon if needed
     df_plot = df_charts_filtered[df_charts_filtered["horizon"] == horizon].copy()
@@ -87,7 +87,7 @@ if len(df_charts_filtered) > 0:
         st.warning(f"No data for {ticker} {horizon}")
 
 # News overview
-st.subheader("📰 News Data Overview")
+st.subheader("News Data Overview")
 col1, col2, col3 = st.columns(3)
 col1.metric("Total Articles", len(df_news_filtered))
 col2.metric("Date Range",
@@ -96,7 +96,7 @@ col2.metric("Date Range",
 col3.metric("Unique Sources", df_news_filtered["source"].nunique() if "source" in df_news_filtered.columns else 0)
 
 # News per day histogram
-st.subheader("📊 News Articles per Day")
+st.subheader("News Articles per Day")
 if len(df_news_filtered) > 0:
     df_news_filtered["date"] = df_news_filtered["datetime_gmt"].dt.date
     news_per_day = df_news_filtered.groupby("date").size().reset_index(name="count")
@@ -106,11 +106,11 @@ if len(df_news_filtered) > 0:
     st.plotly_chart(fig, use_container_width=True)
 
 # News schema
-st.subheader("📋 News Schema")
+st.subheader("News Schema")
 st.dataframe(df_news_filtered[["datetime_gmt", "ticker", "title", "source", "url"]].head(10), use_container_width=True)
 
 # Sample news
-st.subheader("📰 Sample News Articles")
+st.subheader("Sample News Articles")
 if len(df_news_filtered) > 0:
     sample_size = st.slider("Number of articles to show", 1, min(20, len(df_news_filtered)), 5)
     sample_news = df_news_filtered.head(sample_size)

@@ -1,4 +1,4 @@
-"""Data loaders for charts (CSV) and news (JSON)."""
+#Data loaders for charts (CSV) and news (JSON).
 
 import pandas as pd
 import json
@@ -18,16 +18,7 @@ AMZN_KEYWORDS = ["AMZN", "Amazon", "Bezos", "Prime", "AWS", "Amazon.com"]
 
 
 def _infer_ticker(title: str, text: str) -> List[str]:
-    """
-    Infer ticker(s) from title and text using keyword matching.
     
-    Args:
-        title: Article title
-        text: Article body text
-        
-    Returns:
-        List of ticker symbols (can be empty, ["AAPL"], ["AMZN"], or ["AAPL", "AMZN"])
-    """
     combined = f"{title} {text}".lower()
     tickers = []
     
@@ -41,15 +32,7 @@ def _infer_ticker(title: str, text: str) -> List[str]:
 
 
 def _parse_news_file(filepath: Path) -> List[dict]:
-    """
-    Parse a single news JSON file (can be object or array).
     
-    Args:
-        filepath: Path to JSON file
-        
-    Returns:
-        List of article dictionaries
-    """
     with open(filepath, 'r', encoding='utf-8') as f:
         data = json.load(f)
     
@@ -62,21 +45,7 @@ def _parse_news_file(filepath: Path) -> List[dict]:
 
 
 def load_all_charts(charts_dir: str = "./CHARTS") -> pd.DataFrame:
-    """
-    Load all chart CSV files and combine into a single dataframe.
     
-    Schema:
-        datetime_gmt (tz-aware UTC)
-        ticker (string: "AMZN"|"AAPL")
-        horizon (string: "5m"|"15m"|"30m"|"1h"|"4h"|"1d")
-        open, high, low, close, volume
-    
-    Args:
-        charts_dir: Directory containing CSV files
-        
-    Returns:
-        Combined dataframe with all bars
-    """
     charts_dir = Path(charts_dir)
     all_bars = []
     

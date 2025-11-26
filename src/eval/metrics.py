@@ -10,17 +10,7 @@ from typing import Dict, Tuple
 
 
 def compute_all_metrics(y_true: np.ndarray, y_pred: np.ndarray, y_proba: np.ndarray) -> Dict[str, float]:
-    """
-    Compute all classification metrics.
     
-    Args:
-        y_true: True labels
-        y_pred: Predicted labels
-        y_proba: Predicted probabilities
-        
-    Returns:
-        Dictionary with metrics: accuracy, precision, recall, f1, auc, mcc, brier
-    """
     metrics = {
         "accuracy": accuracy_score(y_true, y_pred),
         "precision": precision_score(y_true, y_pred, zero_division=0),
@@ -35,15 +25,6 @@ def compute_all_metrics(y_true: np.ndarray, y_pred: np.ndarray, y_proba: np.ndar
 
 
 def compute_confusion_matrix(y_true: np.ndarray, y_pred: np.ndarray) -> np.ndarray:
-    """
-    Compute confusion matrix.
     
-    Args:
-        y_true: True labels
-        y_pred: Predicted labels
-        
-    Returns:
-        2x2 confusion matrix
-    """
     return confusion_matrix(y_true, y_pred)
 

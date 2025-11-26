@@ -1,4 +1,4 @@
-"""Aggregate news features to bar level with time decay."""
+# Aggregate news features to bar level with time decay.
 
 import pandas as pd
 import numpy as np
@@ -8,21 +8,7 @@ from src.utils.time import parse_duration
 
 def roll_news_to_bars(df_news: pd.DataFrame, df_bars: pd.DataFrame, 
                      lookback: str = "4h", decay_half_life: str = "1h") -> pd.DataFrame:
-    """
-    Aggregate news features to bar level with time decay.
     
-    For each bar time, gather news in (bar_time - lookback, bar_time].
-    Apply exponential decay weights: w = 0.5 ** (delta / half_life).
-    
-    Args:
-        df_news: News dataframe with columns: datetime_gmt, ticker, and lexicon features (lex_*)
-        df_bars: Bars dataframe with columns: datetime_gmt, ticker, horizon
-        lookback: Lookback window (e.g., "4h")
-        decay_half_life: Half-life for decay (e.g., "1h")
-        
-    Returns:
-        DataFrame with news-derived features per bar (prefixed with "news_")
-    """
     lookback_td = parse_duration(lookback)
     half_life_td = parse_duration(decay_half_life)
     

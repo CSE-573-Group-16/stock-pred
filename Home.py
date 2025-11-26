@@ -28,7 +28,7 @@ if "horizon" not in st.session_state:
 
 # Sidebar
 with st.sidebar:
-    st.title("📈 Stock Prediction Pipeline")
+    st.title(" Stock Prediction Pipeline")
     st.markdown("---")
     
     st.subheader("Settings")
@@ -40,10 +40,10 @@ with st.sidebar:
     st.session_state.horizon = horizon
     
     st.markdown("---")
-    st.info("💡 Use the page selector above to navigate between pages.")
+    st.info(" Use the page selector above to navigate between pages.")
 
 # Main content
-st.title("🏠 Stock Prediction Pipeline")
+st.title("Stock Prediction Pipeline")
 st.markdown("### Time-Aware ML Pipeline for AMZN/AAPL 2018")
 
 st.markdown("""
@@ -71,5 +71,5 @@ Use the sidebar to change these settings, which will be applied across all pages
 """.format(ticker=st.session_state.ticker, horizon=st.session_state.horizon))
 
 st.markdown("---")
-st.info("💡 **Tip**: Streamlit will automatically show all pages in the sidebar navigation above. Use the page selector to switch between pages.")
+st.info(" **Tip**: Streamlit will automatically show all pages in the sidebar navigation above. Use the page selector to switch between pages.")
 
