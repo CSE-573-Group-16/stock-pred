@@ -1,4 +1,4 @@
-"""Technical indicators using pandas (pure implementation to avoid numpy 2.x dependency issues)."""
+# Technical indicators using pandas (pure implementation to avoid numpy 2.x dependency issues)
 
 import pandas as pd
 import numpy as np
@@ -13,27 +13,7 @@ except ImportError:
 
 
 def add_technical_features(df_bars: pd.DataFrame) -> pd.DataFrame:
-    """
-    Add technical indicators to bars dataframe.
     
-    Adds:
-        - SMA 3, 10, 20
-        - EMA 10, 20
-        - RSI 14
-        - MACD (12, 26, 9)
-        - Bollinger Bands (20, 2)
-        - Rolling returns (1, 3, 5 bars)
-        - Rolling volatility (20)
-        - OBV
-    
-    All columns prefixed with "tech_".
-    
-    Args:
-        df_bars: DataFrame with columns: datetime_gmt, close, high, low, volume
-        
-    Returns:
-        DataFrame with technical features added
-    """
     df = df_bars.copy()
     
     # Ensure sorted by time

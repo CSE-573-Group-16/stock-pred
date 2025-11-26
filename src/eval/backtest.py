@@ -7,16 +7,7 @@ from src.utils.time import parse_duration
 
 
 def compute_sharpe(returns: pd.Series, risk_free_rate: float = 0.0) -> float:
-    """
-    Compute Sharpe ratio.
     
-    Args:
-        returns: Series of returns
-        risk_free_rate: Risk-free rate (annual)
-        
-    Returns:
-        Sharpe ratio
-    """
     if len(returns) == 0 or returns.std() == 0:
         return 0.0
     
@@ -26,15 +17,7 @@ def compute_sharpe(returns: pd.Series, risk_free_rate: float = 0.0) -> float:
 
 
 def compute_max_drawdown(equity_curve: pd.Series) -> float:
-    """
-    Compute maximum drawdown.
     
-    Args:
-        equity_curve: Series of cumulative equity values
-        
-    Returns:
-        Maximum drawdown (as positive percentage)
-    """
     if len(equity_curve) == 0:
         return 0.0
     
@@ -47,26 +30,7 @@ def backtest_long_flat(df_bars: pd.DataFrame, predictions,
                       probabilities, threshold: float = 0.5,
                       transaction_cost_bps: float = 0.0,
                       initial_capital: float = 10000.0) -> Dict:
-    """
-    Backtest long/flat policy: go long if p(up) > threshold, else flat.
     
-    Args:
-        df_bars: DataFrame with columns: datetime_gmt, close
-        predictions: Series or array of binary predictions
-        probabilities: Series or array of predicted probabilities
-        threshold: Probability threshold for going long
-        transaction_cost_bps: Transaction cost in basis points (per trade)
-        initial_capital: Initial capital
-        
-    Returns:
-        Dictionary with:
-            - equity_curve: Series of equity over time
-            - roi: Return on investment (as percentage)
-            - sharpe: Sharpe ratio
-            - max_drawdown: Maximum drawdown
-            - hit_rate: Percentage of profitable trades
-            - summary: Summary statistics
-    """
     df = df_bars.copy()
     df = df.sort_values("datetime_gmt").reset_index(drop=True)
     
@@ -141,19 +105,7 @@ def backtest_long_flat(df_bars: pd.DataFrame, predictions,
 def optimize_threshold(df_bars: pd.DataFrame, probabilities: pd.Series,
                       labels: pd.Series, metric: str = "sharpe",
                       transaction_cost_bps: float = 0.0) -> float:
-    """
-    Optimize threshold on validation set.
     
-    Args:
-        df_bars: DataFrame with bars
-        probabilities: Predicted probabilities
-        labels: True labels
-        metric: Metric to optimize ("sharpe" or "f1")
-        transaction_cost_bps: Transaction cost
-        
-    Returns:
-        Optimal threshold
-    """
     thresholds = np.arange(0.3, 0.8, 0.05)
     best_threshold = 0.5
     best_score = -np.inf

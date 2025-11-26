@@ -1,4 +1,4 @@
-"""Baseline model training: Logistic Regression, Linear SVM, XGBoost."""
+#Baseline model training: Logistic Regression, Linear SVM, XGBoost.
 
 import pandas as pd
 import numpy as np
@@ -18,7 +18,7 @@ from src.eval.metrics import compute_all_metrics
 def _train_logreg(X_train: np.ndarray, y_train: np.ndarray, 
                   X_val: np.ndarray, y_val: np.ndarray,
                   calibrate: bool = True) -> Tuple[object, StandardScaler]:
-    """Train Logistic Regression with hyperparameter tuning."""
+    #Train Logistic Regression with hyperparameter tuning
     scaler = StandardScaler()
     X_train_scaled = scaler.fit_transform(X_train)
     X_val_scaled = scaler.transform(X_val)
@@ -45,7 +45,7 @@ def _train_logreg(X_train: np.ndarray, y_train: np.ndarray,
 def _train_linear_svm(X_train: np.ndarray, y_train: np.ndarray,
                       X_val: np.ndarray, y_val: np.ndarray,
                       calibrate: bool = True) -> Tuple[object, StandardScaler]:
-    """Train Linear SVM with hyperparameter tuning."""
+    # Train Linear SVM with hyperparameter tuning.
     scaler = StandardScaler()
     X_train_scaled = scaler.fit_transform(X_train)
     X_val_scaled = scaler.transform(X_val)
@@ -70,7 +70,7 @@ def _train_linear_svm(X_train: np.ndarray, y_train: np.ndarray,
 def _train_xgboost(X_train: np.ndarray, y_train: np.ndarray,
                    X_val: np.ndarray, y_val: np.ndarray,
                    calibrate: bool = True) -> Tuple[object, Optional[StandardScaler]]:
-    """Train XGBoost with hyperparameter tuning."""
+    # Train XGBoost with hyperparameter tuning.
     # XGBoost doesn't need scaling, but we'll keep interface consistent
     scaler = None
     
@@ -99,24 +99,7 @@ def train_baselines(df_train: pd.DataFrame, df_val: pd.DataFrame, df_test: pd.Da
                     classifiers: List[str] = None,
                     calibrate: bool = True,
                     save_dir: str = "./models/saved") -> pd.DataFrame:
-    """
-    Train baseline models and return metrics summary.
     
-    Args:
-        df_train: Training dataframe
-        df_val: Validation dataframe
-        df_test: Test dataframe
-        feature_cols: List of feature column names
-        label_col: Name of label column
-        ticker: Ticker symbol
-        horizon: Horizon string
-        classifiers: List of classifier names to train
-        calibrate: Whether to calibrate probabilities
-        save_dir: Directory to save models
-        
-    Returns:
-        DataFrame with metrics for each model
-    """
     if classifiers is None:
         classifiers = ["logreg", "linear_svm", "xgboost"]
     
