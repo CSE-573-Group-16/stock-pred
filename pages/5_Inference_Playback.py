@@ -147,7 +147,7 @@ if bar_idx < len(test_df_filtered):
     col1, col2, col3 = st.columns(3)
     
     with col1:
-        st.metric("Bar Time", bar_data["datetime_gmt"])
+        st.metric("Bar Time", str(bar_data["datetime_gmt"]))
         st.metric("Close Price", f"${bar_data['close']:.2f}")
         st.metric("Predicted Probability", f"{test_proba_filtered[bar_idx]:.3f}")
     

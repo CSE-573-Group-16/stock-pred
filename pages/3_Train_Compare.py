@@ -8,7 +8,8 @@ from pathlib import Path
 import sys
 import plotly.express as px
 import plotly.graph_objects as go
-from sklearn.metrics import confusion_matrix, roc_curve, calibration_curve
+from sklearn.metrics import confusion_matrix, roc_curve
+from sklearn.calibration import calibration_curve
 
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent.parent))

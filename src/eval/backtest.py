@@ -43,8 +43,8 @@ def compute_max_drawdown(equity_curve: pd.Series) -> float:
     return abs(drawdown.min())
 
 
-def backtest_long_flat(df_bars: pd.DataFrame, predictions: pd.Series,
-                      probabilities: pd.Series, threshold: float = 0.5,
+def backtest_long_flat(df_bars: pd.DataFrame, predictions,
+                      probabilities, threshold: float = 0.5,
                       transaction_cost_bps: float = 0.0,
                       initial_capital: float = 10000.0) -> Dict:
     """
@@ -52,8 +52,8 @@ def backtest_long_flat(df_bars: pd.DataFrame, predictions: pd.Series,
     
     Args:
         df_bars: DataFrame with columns: datetime_gmt, close
-        predictions: Series of binary predictions
-        probabilities: Series of predicted probabilities
+        predictions: Series or array of binary predictions
+        probabilities: Series or array of predicted probabilities
         threshold: Probability threshold for going long
         transaction_cost_bps: Transaction cost in basis points (per trade)
         initial_capital: Initial capital
@@ -71,8 +71,19 @@ def backtest_long_flat(df_bars: pd.DataFrame, predictions: pd.Series,
     df = df.sort_values("datetime_gmt").reset_index(drop=True)
     
     # Align predictions and probabilities
-    df["pred"] = predictions.values[:len(df)]
-    df["proba"] = probabilities.values[:len(df)]
+    # Handle both pandas Series and numpy arrays
+    if hasattr(predictions, 'values'):
+        pred_values = predictions.values[:len(df)]
+    else:
+        pred_values = predictions[:len(df)] if isinstance(predictions, np.ndarray) else np.array(predictions)[:len(df)]
+    
+    if hasattr(probabilities, 'values'):
+        proba_values = probabilities.values[:len(df)]
+    else:
+        proba_values = probabilities[:len(df)] if isinstance(probabilities, np.ndarray) else np.array(probabilities)[:len(df)]
+    
+    df["pred"] = pred_values
+    df["proba"] = proba_values
     
     # Trading signals
     df["signal"] = (df["proba"] > threshold).astype(int)

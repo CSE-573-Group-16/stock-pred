@@ -83,6 +83,15 @@ def add_lexicon_features(df_news: pd.DataFrame) -> pd.DataFrame:
     """
     df = df_news.copy()
     
+    # Handle empty dataframe
+    if len(df) == 0:
+        # Return empty dataframe with lexicon feature columns
+        df["lex_vader_compound"] = pd.Series(dtype=float)
+        df["lex_pos_count"] = pd.Series(dtype=int)
+        df["lex_neg_count"] = pd.Series(dtype=int)
+        df["lex_uncertain_count"] = pd.Series(dtype=int)
+        return df
+    
     # Compute features for each row
     features_list = []
     for idx, row in df.iterrows():

@@ -230,7 +230,5 @@ nltk.download('vader_lexicon')
 
 **Feature building fails**: Ensure you have enough historical bars for technical indicators (e.g., SMA 20 needs at least 20 bars).
 
-## License
 
-This project is for educational purposes (CSE-573).
 

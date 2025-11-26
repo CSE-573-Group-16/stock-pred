@@ -68,7 +68,7 @@ config = load_config()
 st.subheader("⚙️ Backtest Settings")
 col1, col2 = st.columns(2)
 with col1:
-    transaction_cost_bps = st.number_input("Transaction Cost (bps)", value=config["backtest"]["transaction_cost_bps"], min_value=0.0)
+    transaction_cost_bps = st.number_input("Transaction Cost (bps)", value=float(config["backtest"]["transaction_cost_bps"]), min_value=0.0)
     initial_capital = st.number_input("Initial Capital ($)", value=10000.0, min_value=1000.0)
 
 with col2:
