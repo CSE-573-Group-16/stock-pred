@@ -22,42 +22,6 @@ pip install -r requirements.txt
 
 2. The VADER lexicon will be automatically downloaded on first use.
 
-## Project Structure
-
-```
-project root/
-  CHARTS/                  # Chart CSV files (AMAZON*.csv, APPLE*.csv)
-  NEWS/                    # News JSON files (news_*.json)
-  conf/
-    config.yaml           # Configuration file
-  src/
-    io/                   # Data loaders
-      loaders.py          # Load charts and news
-      calendar.py         # Trading calendar helpers
-    features/             # Feature engineering
-      technical.py        # Technical indicators
-      text_lexicon.py     # Sentiment analysis
-      aggregate.py        # News aggregation
-    labeling/
-      labels.py           # Label generation
-    modeling/
-      baselines.py        # Model training
-    eval/
-      metrics.py          # Evaluation metrics
-      backtest.py         # Backtesting engine
-    utils/
-      time.py             # Time utilities
-      common.py           # Common utilities
-  app/                    # Streamlit pages
-    Home.py               # Landing page
-    1_Data_Preview.py     # Data exploration
-    2_Feature_Builder.py  # Feature engineering
-    3_Train_Compare.py    # Model training
-    4_Backtest_Dashboard.py # Backtesting
-    5_Inference_Playback.py # Inference visualization
-  models/saved/           # Saved models
-  reports/figs/           # Generated figures
-```
 
 ## Usage
 
