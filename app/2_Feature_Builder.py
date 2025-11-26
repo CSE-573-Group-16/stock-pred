@@ -42,7 +42,7 @@ horizon = st.session_state.get("horizon", config["ui"]["default_horizon"])
 st.info(f"Building features for **{ticker}** at **{horizon}** horizon")
 
 # Feature toggles
-st.subheader("⚙️ Feature Settings")
+st.subheader(" Feature Settings")
 col1, col2 = st.columns(2)
 with col1:
     include_technical = st.checkbox("Include Technical Features", value=True)
@@ -79,18 +79,18 @@ if len(df_bars) == 0:
     st.stop()
 
 # Build features
-if st.button("🔨 Build Features", type="primary"):
+if st.button("Build Features", type="primary"):
     with st.spinner("Building features..."):
         try:
             # Technical features
             if include_technical:
                 df_bars = add_technical_features(df_bars)
-                st.success("✅ Technical features added")
+                st.success("Technical features added")
             
             # News lexicon features
             if include_vader or include_counts:
                 df_news_ticker = add_lexicon_features(df_news_ticker)
-                st.success("✅ Lexicon features added")
+                st.success("Lexicon features added")
             
             # Aggregate news to bars
             if include_vader or include_counts:
@@ -100,7 +100,7 @@ if st.button("🔨 Build Features", type="primary"):
                 
                 # Merge
                 df_bars = df_bars.merge(df_news_agg, on=["datetime_gmt", "ticker", "horizon"], how="left")
-                st.success("✅ News features aggregated to bars")
+                st.success("News features aggregated to bars")
             
             # Labels
             df_bars["label"] = make_direction_labels(df_bars, horizon=horizon, forward=1)
@@ -114,7 +114,7 @@ if st.button("🔨 Build Features", type="primary"):
             mask = df_bars[feature_cols].notna().all(axis=1)
             df_bars = df_bars[mask].copy()
             
-            st.success(f"✅ Features built! Final dataset: {len(df_bars)} rows")
+            st.success(f"Features built! Final dataset: {len(df_bars)} rows")
             
             # Store in session state
             st.session_state[f"features_{ticker}_{horizon}"] = df_bars
@@ -130,7 +130,7 @@ if f"features_{ticker}_{horizon}" in st.session_state:
     df_features = st.session_state[f"features_{ticker}_{horizon}"]
     feature_cols = st.session_state[f"feature_cols_{ticker}_{horizon}"]
     
-    st.subheader("📊 Feature Preview")
+    st.subheader("Feature Preview")
     st.write(f"**Total rows**: {len(df_features)}")
     st.write(f"**Total features**: {len(feature_cols)}")
     
@@ -139,13 +139,13 @@ if f"features_{ticker}_{horizon}" in st.session_state:
     st.write(", ".join(feature_cols[:20]) + ("..." if len(feature_cols) > 20 else ""))
     
     # Show sample
-    st.subheader("📋 Sample Data (10 rows)")
+    st.subheader("Sample Data (10 rows)")
     display_cols = ["datetime_gmt", "ticker", "horizon", "close", "label"] + feature_cols[:10]
     display_cols = [col for col in display_cols if col in df_features.columns]
     st.dataframe(df_features[display_cols].head(10), use_container_width=True)
     
     # Feature statistics
-    st.subheader("📈 Feature Statistics")
+    st.subheader("Feature Statistics")
     st.dataframe(df_features[feature_cols].describe(), use_container_width=True)
     
     # Split info

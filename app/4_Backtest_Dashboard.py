@@ -21,7 +21,7 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("📉 Backtest Dashboard")
+st.title(" Backtest Dashboard")
 
 # Get settings
 ticker = st.session_state.get("ticker", "AAPL")
@@ -29,7 +29,7 @@ horizon = st.session_state.get("horizon", "15m")
 
 # Check prerequisites
 if f"test_{ticker}_{horizon}" not in st.session_state:
-    st.warning("⚠️ Please train models first in the Train & Compare page.")
+    st.warning(" Please train models first in the Train & Compare page.")
     st.stop()
 
 test_df = st.session_state[f"test_{ticker}_{horizon}"]
@@ -37,7 +37,7 @@ test_proba = st.session_state.get(f"test_proba_{ticker}_{horizon}")
 test_pred = st.session_state.get(f"test_pred_{ticker}_{horizon}")
 
 if test_proba is None:
-    st.warning("⚠️ Please train models first to get predictions.")
+    st.warning(" Please train models first to get predictions.")
     st.stop()
 
 # Load config
@@ -50,7 +50,7 @@ def load_config():
 config = load_config()
 
 # Settings
-st.subheader("⚙️ Backtest Settings")
+st.subheader(" Backtest Settings")
 col1, col2 = st.columns(2)
 with col1:
     transaction_cost_bps = st.number_input("Transaction Cost (bps)", value=config["backtest"]["transaction_cost_bps"], min_value=0.0)
@@ -65,7 +65,7 @@ with col2:
         metric = None
 
 # Optimize threshold
-if optimize_thresh and st.button("🔍 Optimize Threshold"):
+if optimize_thresh and st.button(" Optimize Threshold"):
     with st.spinner("Optimizing threshold..."):
         try:
             optimal_thresh = optimize_threshold(
@@ -73,7 +73,7 @@ if optimize_thresh and st.button("🔍 Optimize Threshold"):
                 metric=metric, transaction_cost_bps=transaction_cost_bps
             )
             st.session_state[f"optimal_thresh_{ticker}_{horizon}"] = optimal_thresh
-            st.success(f"✅ Optimal threshold: {optimal_thresh:.3f}")
+            st.success(f" Optimal threshold: {optimal_thresh:.3f}")
         except Exception as e:
             st.error(f"Error optimizing threshold: {e}")
 
@@ -82,7 +82,7 @@ optimal_thresh = st.session_state.get(f"optimal_thresh_{ticker}_{horizon}", 0.5)
 threshold = st.slider("Probability Threshold", 0.0, 1.0, float(optimal_thresh), 0.01)
 
 # Run backtest
-if st.button("🚀 Run Backtest", type="primary"):
+if st.button("Run Backtest", type="primary"):
     with st.spinner("Running backtest..."):
         try:
             # Use threshold to create predictions
@@ -96,7 +96,7 @@ if st.button("🚀 Run Backtest", type="primary"):
             )
             
             st.session_state[f"backtest_result_{ticker}_{horizon}"] = result
-            st.success("✅ Backtest completed!")
+            st.success(" Backtest completed!")
             
         except Exception as e:
             st.error(f"Error running backtest: {e}")
@@ -108,7 +108,7 @@ if f"backtest_result_{ticker}_{horizon}" in st.session_state:
     result = st.session_state[f"backtest_result_{ticker}_{horizon}"]
     
     # Summary metrics
-    st.subheader("📊 Backtest Summary")
+    st.subheader("Backtest Summary")
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("ROI", f"{result['roi']:.2f}%")
     col2.metric("Sharpe Ratio", f"{result['sharpe']:.3f}")
@@ -116,7 +116,7 @@ if f"backtest_result_{ticker}_{horizon}" in st.session_state:
     col4.metric("Hit Rate", f"{result['hit_rate']:.2f}%")
     
     # Equity curve
-    st.subheader("📈 Equity Curve")
+    st.subheader("Equity Curve")
     equity_df = pd.DataFrame({
         "datetime": test_df["datetime_gmt"].values[:len(result["equity_curve"])],
         "equity": result["equity_curve"].values
@@ -127,7 +127,7 @@ if f"backtest_result_{ticker}_{horizon}" in st.session_state:
     st.plotly_chart(fig, use_container_width=True)
     
     # Drawdown chart
-    st.subheader("📉 Drawdown Chart")
+    st.subheader(" Drawdown Chart")
     running_max = equity_df["equity"].expanding().max()
     drawdown = (equity_df["equity"] - running_max) / running_max * 100
     drawdown_df = pd.DataFrame({
@@ -141,7 +141,7 @@ if f"backtest_result_{ticker}_{horizon}" in st.session_state:
     st.plotly_chart(fig, use_container_width=True)
     
     # Detailed summary
-    st.subheader("📋 Detailed Summary")
+    st.subheader(" Detailed Summary")
     summary = result["summary"]
     st.json(summary)
 

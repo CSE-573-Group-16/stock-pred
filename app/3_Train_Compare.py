@@ -24,7 +24,7 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("🤖 Train & Compare Models")
+st.title(" Train & Compare Models")
 
 # Get settings
 ticker = st.session_state.get("ticker", "AAPL")
@@ -32,7 +32,7 @@ horizon = st.session_state.get("horizon", "15m")
 
 # Check if features are built
 if f"features_{ticker}_{horizon}" not in st.session_state:
-    st.warning("⚠️ Please build features first in the Feature Builder page.")
+    st.warning("Please build features first in the Feature Builder page.")
     st.stop()
 
 df_features = st.session_state[f"features_{ticker}_{horizon}"]
@@ -51,7 +51,7 @@ def load_config():
 config = load_config()
 
 # Model selection
-st.subheader("⚙️ Training Settings")
+st.subheader("Training Settings")
 classifiers = st.multiselect(
     "Select Classifiers",
     ["logreg", "linear_svm", "xgboost"],
@@ -60,7 +60,7 @@ classifiers = st.multiselect(
 calibrate = st.checkbox("Calibrate Probabilities", value=config["modeling"]["calibration"])
 
 # Train models
-if st.button("🚀 Train Models", type="primary"):
+if st.button("Train Models", type="primary"):
     with st.spinner("Training models..."):
         try:
             metrics_df = train_baselines(
@@ -72,7 +72,7 @@ if st.button("🚀 Train Models", type="primary"):
             )
             
             st.session_state[f"metrics_{ticker}_{horizon}"] = metrics_df
-            st.success("✅ Models trained successfully!")
+            st.success("Models trained successfully!")
             
         except Exception as e:
             st.error(f"Error training models: {e}")
@@ -83,12 +83,12 @@ if st.button("🚀 Train Models", type="primary"):
 if f"metrics_{ticker}_{horizon}" in st.session_state:
     metrics_df = st.session_state[f"metrics_{ticker}_{horizon}"]
     
-    st.subheader("📊 Model Comparison")
+    st.subheader("Model Comparison")
     st.dataframe(metrics_df, use_container_width=True)
     
     # Find best model by validation AUC
     best_model = metrics_df.loc[metrics_df["val_auc"].idxmax(), "model"]
-    st.info(f"🏆 Best Model (by Val AUC): **{best_model}**")
+    st.info(f" Best Model (by Val AUC): **{best_model}**")
     
     # Load best model
     model_path = Path(f"models/saved/{ticker}_{horizon}_{best_model}.pkl")
@@ -113,7 +113,7 @@ if f"metrics_{ticker}_{horizon}" in st.session_state:
         y_test_proba = model.predict_proba(X_test_scaled)[:, 1]
         
         # Confusion Matrix
-        st.subheader("📊 Confusion Matrix (Best Model on Test)")
+        st.subheader("Confusion Matrix (Best Model on Test)")
         cm = confusion_matrix(y_test, y_test_pred)
         fig = px.imshow(cm, text_auto=True, aspect="auto",
                        labels=dict(x="Predicted", y="Actual"),
@@ -121,7 +121,7 @@ if f"metrics_{ticker}_{horizon}" in st.session_state:
         st.plotly_chart(fig, use_container_width=True)
         
         # ROC Curve
-        st.subheader("📈 ROC Curve (Best Model on Test)")
+        st.subheader("ROC Curve (Best Model on Test)")
         fpr, tpr, _ = roc_curve(y_test, y_test_proba)
         fig = go.Figure()
         fig.add_trace(go.Scatter(x=fpr, y=tpr, mode='lines', name='ROC'))
@@ -131,7 +131,7 @@ if f"metrics_{ticker}_{horizon}" in st.session_state:
         st.plotly_chart(fig, use_container_width=True)
         
         # Calibration Curve
-        st.subheader("📉 Calibration Curve (Best Model on Test)")
+        st.subheader(" Calibration Curve (Best Model on Test)")
         prob_true, prob_pred = calibration_curve(y_test, y_test_proba, n_bins=10)
         fig = go.Figure()
         fig.add_trace(go.Scatter(x=prob_pred, y=prob_true, mode='lines+markers', name='Model'))
